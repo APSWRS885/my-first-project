@@ -1,3 +1,316 @@
-Student Career Guidance Portal
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Career Guidance Portal</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #183153;
+}
+
+header {
+  background: linear-gradient(120deg,#123b70,#087e8b);
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+
+header h1 {
+  font-size: 30px;
+}
+
+nav {
+  background: #082f49;
+  padding: 16px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 12px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 24px;
+  margin: 20px 0;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #ccd5df;
+}
+
+h2 {
+  color: #087e8b;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 15px;
+}
+
+.course {
+  background: #e6f5f5;
+  padding: 18px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+button {
+  background: #087e8b;
+  color: white;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background: #075c65;
+}
+
+select {
+  padding: 13px;
+  width: 100%;
+  margin: 12px 0;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+}
+
+#result {
+  margin-top: 20px;
+  padding: 15px;
+  background: #e6f5f5;
+  border-radius: 8px;
+}
+
+footer {
+  background: #123b70;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+@media(max-width:600px) {
+  header h1 {
+    font-size: 23px;
+  }
+  nav a {
+    display: inline-block;
+    margin: 7px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🎓 Student Career Guidance Portal</h1>
+<h2 style="color:white">
 విద్యార్థుల విద్యా మరియు కెరీర్ మార్గదర్శిని
-Learn Today | Lead Tomorrow
+</h2>
+<p>Learn Today | Lead Tomorrow</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#classes">Classes</a>
+<a href="#courses">Courses</a>
+<a href="#careers">Careers</a>
+<a href="#about">About</a>
+</nav>
+
+<div class="container">
+
+<section id="home" class="card">
+<h2>Welcome Students!</h2>
+<h3>స్వాగతం విద్యార్థులారా!</h3>
+<p>
+Explore educational opportunities and choose
+the right career for your bright future.
+</p>
+<p>
+మీ భవిష్యత్తుకు సరైన విద్యా మార్గాన్ని,
+కెరీర్‌ను ఎంచుకోండి.
+</p>
+</section>
+
+<section id="classes" class="card">
+<h2>📚 Select Your Class</h2>
+<p>మీ తరగతిని ఎంచుకోండి</p>
+
+<select id="studentClass">
+<option value="">Select Class</option>
+<option>Class 1</option>
+<option>Class 2</option>
+<option>Class 3</option>
+<option>Class 4</option>
+<option>Class 5</option>
+<option>Class 6</option>
+<option>Class 7</option>
+<option>Class 8</option>
+<option>Class 9</option>
+<option>Class 10</option>
+<option>Intermediate 1st Year</option>
+<option>Intermediate 2nd Year</option>
+<option>Degree 1st Year</option>
+<option>Degree 2nd Year</option>
+<option>Degree 3rd Year</option>
+</select>
+
+<button onclick="showGuidance()">
+Get Career Guidance
+</button>
+
+<div id="result"></div>
+</section>
+
+<section id="courses" class="card">
+<h2>📖 Educational Courses</h2>
+
+<div class="grid">
+<div class="course">
+<h3>Science</h3>
+<p>MPC / BiPC</p>
+</div>
+
+<div class="course">
+<h3>Commerce</h3>
+<p>CEC / MEC</p>
+</div>
+
+<div class="course">
+<h3>Arts</h3>
+<p>Humanities</p>
+</div>
+
+<div class="course">
+<h3>Technology</h3>
+<p>IT / Computer Science</p>
+</div>
+
+<div class="course">
+<h3>Diploma</h3>
+<p>Polytechnic Courses</p>
+</div>
+
+<div class="course">
+<h3>Degree</h3>
+<p>BA / BSc / BCom / BCA</p>
+</div>
+</div>
+</section>
+
+<section id="careers" class="card">
+<h2>🚀 Career Opportunities</h2>
+
+<div class="grid">
+<div class="course">👨‍⚕️ Medicine</div>
+<div class="course">👩‍🏫 Teaching</div>
+<div class="course">💻 Software Engineering</div>
+<div class="course">👮 Government Jobs</div>
+<div class="course">⚖️ Law</div>
+<div class="course">🌾 Agriculture</div>
+<div class="course">🏦 Banking</div>
+<div class="course">✈️ Defence</div>
+<div class="course">📊 Business Management</div>
+<div class="course">🔬 Research</div>
+</div>
+</section>
+
+<section class="card">
+<h2>🌟 Important Skills</h2>
+<ul>
+<li>Communication Skills</li>
+<li>Computer Skills</li>
+<li>Problem Solving</li>
+<li>Creative Thinking</li>
+<li>Leadership Skills</li>
+<li>English Language Skills</li>
+</ul>
+</section>
+
+<section id="about" class="card">
+<h2>About This Portal</h2>
+<p>
+This Student Career Guidance Portal helps students
+from Class 1 to Degree understand education,
+courses, skills and career opportunities.
+</p>
+<p>
+ఈ వెబ్‌సైట్ 1వ తరగతి నుండి డిగ్రీ వరకు
+విద్యార్థులకు విద్యా మరియు ఉద్యోగ అవకాశాలపై
+మార్గదర్శకత్వం అందించడానికి రూపొందించబడింది.
+</p>
+</section>
+
+</div>
+
+<footer>
+<h3>Student Career Guidance Portal</h3>
+<p>Education is the key to success.</p>
+<p>Learn Today | Lead Tomorrow</p>
+</footer>
+
+<script>
+function showGuidance() {
+
+  const c = document.getElementById("studentClass").value;
+  const r = document.getElementById("result");
+
+  if (!c) {
+    r.innerHTML = "Please select your class. / మీ తరగతిని ఎంచుకోండి.";
+    return;
+  }
+
+  let message = "";
+
+  if (c.includes("Class 1") ||
+      c.includes("Class 2") ||
+      c.includes("Class 3") ||
+      c.includes("Class 4") ||
+      c.includes("Class 5")) {
+    message = "Focus on reading, writing, mathematics and basic knowledge. / చదవడం, రాయడం, గణితం నేర్చుకోండి.";
+  }
+  else if (c.includes("Class 6") ||
+           c.includes("Class 7") ||
+           c.includes("Class 8")) {
+    message = "Explore science, technology, languages and creative activities. / సైన్స్, టెక్నాలజీపై ఆసక్తి పెంచుకోండి.";
+  }
+  else if (c.includes("Class 9") ||
+           c.includes("Class 10")) {
+    message = "Focus on subject knowledge, study habits and career awareness. / సబ్జెక్టులపై పట్టు సాధించి భవిష్యత్తు లక్ష్యాలను నిర్ణయించుకోండి.";
+  }
+  else {
+    message = "Explore higher education, professional courses and career opportunities. / ఉన్నత విద్య మరియు వృత్తి కోర్సులను పరిశీలించండి.";
+  }
+
+  r.innerHTML =
+    "<h3>Your Selected Class: " + c + "</h3>" +
+    "<p>" + message + "</p>";
+}
+</script>
+
+</body>
+</html>
+
+HTML
