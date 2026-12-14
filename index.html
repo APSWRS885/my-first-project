@@ -103,10 +103,10 @@ const courses=[
  ["BBA","After Intermediate","Business administration, management, marketing and entrepreneurship foundations.","బిజినెస్ అడ్మినిస్ట్రేషన్, మేనేజ్‌మెంట్, మార్కెటింగ్."],
  ["Engineering","After Intermediate","BTech/BE pathways such as CSE, ECE, EEE, Mechanical and Civil; entrance and eligibi    lity rules apply.","CSE, ECE, EEE, మెకానికల్, సివిల్ వంటి ఇంజినీరింగ్ విభాగాలు."],
  ["Medicine & Allied Health","After Intermediate","MBBS, BDS, nursing, pharmacy and allied health routes have distinct eligibility and admission requirements.","MBBS, BDS, నర్సింగ్, ఫార్మసీ మరియు అనుబంధ ఆరోగ్య కోర్సులు."],
- ["Law:,"After Intermediate",BA LLB and BBA LLB courses.Study law, courts and justice.],
- ["Agriculture","After Intermediate","Bsc Agriculture. Study farming,crop and scince."]
- ["Postgraduate study","After Degree","MA, MSc, MCom, MBA, MCA and other postgraduate or professional options.","MA, MSc, MCom, MBA, MCA మరియు ఇతర పీజీ కోర్సులు."]
-];
+ ["Law","After Intermediate","BA LLB and BBA LLB courses.Study law, courts and justice."],
+ ["Agriculture","After Intermediate","Bsc Agriculture. Study farming,crop and scince."],
+ ["Postgraduate study","After Degree","MA, MSc, MCom, MBA, MCA and other postgraduate or professional options.","M
+  A, MSc, MCom, MBA, MCA మరియు ఇతర పీజీ కోర్సులు."];
 let telugu=false;
 function renderLevels(){document.getElementById('levelCards').innerHTML=levels.map(x=>`<article class="card"><div class="icon">${x.icon}</div><h3>${telugu?x.te:x.en}</h3><p class="muted">${telugu?x.td:x.desc}</p></article>`).join('')}
 function renderCourses(){let q=document.getElementById('search').value.toLowerCase(),f=document.getElementById('levelFilter').value;let rows=courses.filter(c=>(!f||c[1]===f)&&c.join(' ').toLowerCase().includes(q));document.getElementById('courseCards').innerHTML=rows.map(c=>`<article class="card"><span class="tag">${c[1]}</span><h3>${c[0]}</h3><p class="muted">${telugu?c[3]:c[2]}</p></article>`).join('')||'<p>No matching courses found.</p>'}
