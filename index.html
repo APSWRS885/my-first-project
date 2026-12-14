@@ -1,378 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>APSWRS Garugubilli-Student Career Guidance Portal</title>
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Student Career Guidance Portal: explore learning pathways and career options from Class 1 to Degree.">
+<title>Student Career Guidance Portal</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f1f5f9;
-  color: #183153;
-}
-
-header {
-  background: linear-gradient(120deg,#123b70,#087e8b);
-  color: white;
-  text-align: center;
-  padding: 35px 15px;
-}
-
-header h1 {
-  font-size: 30px;
-}
-
-nav {
-  background: #082f49;
-  padding: 16px;
-  text-align: center;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 12px;
-  font-weight: bold;
-}
-
-.container {
-  max-width: 1100px;
-  margin: auto;
-  padding: 20px;
-}
-
-.card {
-  background: white;
-  padding: 24px;
-  margin: 20px 0;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px #ccd5df;
-}
-
-h2 {
-  color: #087e8b;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
-  gap: 15px;
-  align-items:start;
-}
-
-.course {
-  background: #e6f5f5;
-  padding: 18px;
-  border-radius: 10px;
-  text-align: center;
-}
-
-button {
-  background: #087e8b;
-  color: white;
-  padding: 12px 22px;
-  border: none;
-  border-radius: 7px;
-  cursor: pointer;
-  font-size: 16px;
-}
-
-button:hover {
-  background: #075c65;
-}
-
-select {
-  padding: 13px;
-  width: 100%;
-  margin: 12px 0;
-  border: 1px solid #aaa;
-  border-radius: 6px;
-}
-
-#result {
-  margin-top: 20px;
-  padding: 15px;
-  background: #e6f5f5;
-  border-radius: 8px;
-}
-
-footer {
-  background: #123b70;
-  color: white;
-  text-align: center;
-  padding: 25px;
-}
-
-@media(max-width:600px) {
-  header h1 {
-    font-size: 23px;
-  }
-  nav a {
-    display: inline-block;
-    margin: 7px;
-  }
-}
+:root{--navy:#14213d;--blue:#2563eb;--teal:#0f766e;--bg:#f5f7fb;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#14213d,#1d4ed8 68%,#0f766e);color:#fff;padding:22px max(5vw,18px) 34px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1180px;margin:auto}.brand{font-weight:800;font-size:1.15rem;letter-spacing:.2px}.actions{display:flex;gap:8px;align-items:center}
+button,select,input{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font-weight:700}.lang{background:#fff;color:var(--navy)}.hero{max-width:1180px;margin:34px auto 0}.hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;margin:0 0 14px;max-width:850px}.hero p{max-width:720px;color:#e5edff;font-size:1.08rem}.hero .cta{background:#fff;color:#1d4ed8;margin-top:8px}
+main{max-width:1180px;margin:28px auto;padding:0 18px}.section{margin:34px 0}.section h2{font-size:1.65rem;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 18px #0f172a08}.card h3{margin:5px 0 8px}.icon{font-size:1.8rem}.tag{display:inline-block;background:#eff6ff;color:#1d4ed8;padding:4px 9px;border-radius:99px;font-size:.78rem;font-weight:700}.muted{color:var(--muted)}.path{border-left:4px solid var(--blue)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{background:#e8eef9;color:#1e293b}.tab.active{background:var(--blue);color:#fff}
+.panel{display:none}.panel.active{display:block}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.controls input,.controls select,.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;min-width:180px;flex:1}
+.primary{background:var(--blue);color:white}.secondary{background:#eaf0fb;color:#1e40af}.quizq{padding:15px 0;border-bottom:1px solid var(--line)}.quizq p{font-weight:700;margin:0 0 8px}.quizq label{display:block;margin:6px 0;color:#334155}.result{background:#ecfdf5;border:1px solid #a7f3d0;padding:16px;border-radius:12px;margin-top:14px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{background:#eef2ff}
+.notice{background:#fff7ed;border:1px solid #fed7aa;padding:13px;border-radius:12px;color:#9a3412}
+footer{margin-top:45px;background:#101b33;color:#dbeafe;padding:28px max(5vw,18px)}footer .inner{max-width:1180px;margin:auto}
+.small{font-size:.88rem}.hide{display:none!important}
+@media(max-width:600px){.top{align-items:flex-start}.brand{max-width:210px}.hero{margin-top:25px}.controls>*{width:100%}th,td{padding:9px;font-size:.9rem}}
 </style>
 </head>
-
 <body>
-
 <header>
-<h1>🎓APSWRS Garugubilli- Student Career Guidance Portal</h1>
- <img src="school.jpeg"style="width:90%; max-width:800px; display:block; margin:10px auto; border-radius:10px;">
-<h2 style="color:white">
-విద్యార్థుల విద్యా మరియు కెరీర్ మార్గదర్శిని
-</h2>
-<p>Learn Today | Lead Tomorrow</p>
+ <div class="top"><div class="brand">🎓 Student Career Guidance Portal</div><div class="actions"><button class="lang" id="langBtn">తెలుగు</button></div></div>
+ <div class="hero">
+  <span class="tag" style="background:#dbeafe;color:#1e40af">LEARN • EXPLORE • CHOOSE</span>
+  <h1 data-en="Your learning journey. Your future." data-te="మీ విద్యా ప్రయాణం… మీ భవిష్యత్తు…">Your learning journey. Your future.</h1>
+  <p data-en="Explore education pathways, understand career choices and plan your next step — from Class 1 to Degree." data-te="1వ తరగతి నుంచి డిగ్రీ వరకు చదువు మార్గాలు, కెరీర్ అవకాశాలు తెలుసుకొని మీ తదుపరి అడుగు ఎంచుకోండి.">Explore education pathways, understand career choices and plan your next step — from Class 1 to Degree.</p>
+  <button class="cta" onclick="document.getElementById('pathways').scrollIntoView({behavior:'smooth'})" data-en="Explore pathways ↓" data-te="చదువు మార్గాలు చూడండి ↓">Explore pathways ↓</button>
+ </div>
 </header>
-
-<nav>
-<a href="#home">Home</a>
-<a href="#classes">Classes</a>
-<a href="#courses">Courses</a>
-<a href="#careers">Careers</a>
-<a href="#about">About</a>
-</nav>
-
-<div class="container">
-
-<section id="home" class="card">
-<h2>Welcome Students!</h2>
-<h3>స్వాగతం విద్యార్థులారా!</h3>
-<p>
-Explore educational opportunities and choose
-the right career for your bright future.
-</p>
-<p>
-మీ భవిష్యత్తుకు సరైన విద్యా మార్గాన్ని,
-కెరీర్‌ను ఎంచుకోండి.
-</p>
-</section>
-
-<section id="classes" class="card">
-<h2>📚 Select Your Class</h2>
-<p>మీ తరగతిని ఎంచుకోండి</p>
-
-<select id="studentClass">
-<option value="">Select Class</option>
-<option>Class 1</option>
-<option>Class 2</option>
-<option>Class 3</option>
-<option>Class 4</option>
-<option>Class 5</option>
-<option>Class 6</option>
-<option>Class 7</option>
-<option>Class 8</option>
-<option>Class 9</option>
-<option>Class 10</option>
-<option>Intermediate 1st Year</option>
-<option>Intermediate 2nd Year</option>
-<option>Degree 1st Year</option>
-<option>Degree 2nd Year</option>
-<option>Degree 3rd Year</option>
-</select>
-
-<button onclick="showGuidance()">
-Get Career Guidance
-</button>
-
-<div id="result"></div>
-</section>
-
-<section id="courses" class="card">
-<h2>📖 Educational Courses</h2>
-
-<div class="grid">
-<details class="course">
-<summary><b>Science</b></summary>
-<p>MPC / BiPC</p>
-  <p>MPC - Engineering,IIT,Polytechnic</p>
-  <p>Bipc - Docter, Nursing, Pharmacy</p>
-  <p>JOBS: Teacher, Scientist, Lab Technician</p>
-</details>
-
-<div class="course">
-<h3>Commerce</h3>
-<p>CEC / MEC</p>
-</div>
-
-<div class="course">
-<h3>Arts</h3>
-<p>Humanities</p>
-</div>
-
-<div class="course">
-<h3>Technology</h3>
-<p>IT / Computer Science</p>
-</div>
-
-<div class="course">
-<h3>Diploma</h3>
-<p>Polytechnic Courses</p>
-</div>
-
-<div class="course">
-<h3>Degree</h3>
-<p>BA / BSc / BCom / BCA</p>
-</div>
-</div>
-</section>
-
-<section id="careers" class="card">
-<h2>🚀 Career Opportunities</h2>
-
-<div class="grid">
-<details class="course">
-<summary>👨‍⚕️<b> Medicine</b></summary>
-  <p>MBBS - Doctor</p>
-  <p>BDS - Dentist</p>
-  <p> B.Sc Nursing , GNM,ANM</p>
-  <p> B.Pharmacy, Lab Technician</p>
-</details>
-<details class="course">
-  <summary><b>👩‍🏫 Teaching</b></summary>
-  <p>D.E1.Ed -Primary Teacher</p>
-  <p>B.Ed - High School Teacher</p>
-  <p>TET,DSC - Govt Teacher Job</p>
-  <p>PG + B.Ed - Junior Lecturer</p>
-</details>
-<details class="course">
-  <summary><b>💻 Software Engineering</b></summary>
-  <p> B.Tech CSE - Software Developers</p>
-    <p> B.Tech ECE,EEE,Civil,Mechanical</p>
-    <p> Diploma Polytechnic - Junior Engineer</p>
-    <p>B.Sc Computer BCA</p>
-  </details>
-<details class="course">
-  <summary><b><👮 Government Jobs<b/></summary>
-  <p>SSC, RRB - Railway Jobs</p>
-  <p> APPSC, UPSC - Group 1, Group 2</p>
-  <p> Police Clerk, PO</p>
-  </details>
-<details class="course">
-  <summary><b>⚖️ Law</b>b></summary>
-  <p>BA LLB - 5 Years Course</p>
-  <p> LLB - 3 Yerars after Degree</p>
-  <p>Advocate, Judge</p>
-  <p> CLAT Exam</p>
-</details>             
-<details class="course">
-  <summary><b>🌾 Agriculture</b>b></summary>
-  <p>B.Sc Agriculture</p>
-  <p> B.Sc Horticuture</p>
-  <p>Veterinary - BVSc</p>
-  <p> Agricultuer Officer, Bank Jobs</p>
-</details>
-<details class="course">
-  <summary><b>🏦 Banking</b>b></summary>
-  <p>B.Com,BBA - Degree</p>
-  <p>IBPS, SBI Clerk Exam</p>
-  <p>RBI, NABARD Jobs</p>
-</details>
-  <details class="course">
-    <summary> <b>✈️ Defence</b></summary>
-    <p> NDA - Army, Navy, Air Force</p>
-    <p> Agniveer - 10th, After Inter</p>
-    <p> CDS Exam - After Degree</p>
-    <p>Police , Parmaility Jobs</p>
-  </details>
-<details class="course">
-  <summary><b>📊 Business Management</b></summary>
-  <p>BBA - Bachelor of Business</p>
-  <p>MBA - After Degree</p>
-  <p>CAT Exam - IIM College</p>
-  <p> Manager, HR ,Marketing Jobs</p>
-</details>
-    
-<details class="course">
-  <summary><b>🔬 Research</b></summary>
-  <p> B.SC, M.SC -Science Degree</p>
-  <P>PhD - Docter</P>
-  <p>Scientist - ISRO , DRDO</p>
-  <P>Professor, Research Jobs</P>
-</details>
-</section>
-<section class="card">
-<h2>🌟 Important Skills</h2>
-<ul>
-<li>Communication Skills</li>
-<li>Computer Skills</li>
-<li>Problem Solving</li>
-<li>Creative Thinking</li>
-<li>Leadership Skills</li>
-<li>English Language Skills</li>
-</ul>
-</section>
-
-<section id="about" class="card">
-<h2>About This Portal</h2>
-<p>
-This Student Career Guidance Portal helps students
-from Class 1 to Degree understand education,
-courses, skills and career opportunities.
-</p>
-<p>
-ఈ వెబ్‌సైట్ 1వ తరగతి నుండి డిగ్రీ వరకు
-విద్యార్థులకు విద్యా మరియు ఉద్యోగ అవకాశాలపై
-మార్గదర్శకత్వం అందించడానికి రూపొందించబడింది.
-</p>
-</section>
-
-</div>
-
-<footer>
-<h3>Student Career Guidance Portal</h3>
-<p>Education is the key to success.</p>
-<p>Learn Today | Lead Tomorrow</p>
-</footer>
-
+<main>
+ <section class="section" id="pathways">
+  <h2 data-en="Explore by education level" data-te="చదువు స్థాయిని బట్టి తెలుసుకోండి">Explore by education level</h2>
+  <p class="sub" data-en="Choose your current level to see possible next steps." data-te="మీ ప్రస్తుత తరగతిని ఎంచుకొని తదుపరి చదువు అవకాశాలను చూడండి.">Choose your current level to see possible next steps.</p>
+  <div class="grid" id="levelCards"></div>
+ </section>
+ <section class="section">
+  <h2 data-en="Course & career explorer" data-te="కోర్సులు మరియు కెరీర్ వివరాలు">Course & career explorer</h2>
+  <p class="sub" data-en="Search common study pathways. Eligibility and admissions vary by institution and year." data-te="సాధారణ చదువు మార్గాలను వెతకండి. అర్హతలు, ప్రవేశ విధానాలు కాలేజీని బట్టి, సంవత్సరాన్ని బట్టి మారవచ్చు.">Search common study pathways. Eligibility and admissions vary by institution and year.</p>
+  <div class="controls"><input id="search" placeholder="Search courses / కోర్సులు వెతకండి"><select id="levelFilter"><option value="">All levels / అన్ని స్థాయిలు</option><option>After Class 10</option><option>After Intermediate</option><option>After Degree</option></select></div>
+  <div class="grid" id="courseCards"></div>
+ </section>
+ <section class="section" id="assessment">
+  <h2 data-en="Career interest check" data-te="కెరీర్ ఆసక్తి పరీక్ష">Career interest check</h2>
+  <p class="sub" data-en="A short reflection activity — not an exam or a scientific aptitude test." data-te="ఇది మీ ఆసక్తులను తెలుసుకునే చిన్న అభ్యాసం మాత్రమే; పరీక్ష లేదా శాస్త్రీయ ఆప్టిట్యూడ్ టెస్ట్ కాదు.">A short reflection activity — not an exam or a scientific aptitude test.</p>
+  <div class="card">
+   <div id="quiz"></div><button class="primary" id="showResult" data-en="Show my interest areas" data-te="నా ఆసక్తి రంగాలు చూపించండి">Show my interest areas</button>
+   <div id="quizResult" aria-live="polite"></div>
+  </div>
+ </section>
+ <section class="section">
+  <h2 data-en="Scholarships & entrance exams" data-te="స్కాలర్‌షిప్‌లు మరియు ప్రవేశ పరీక్షలు">Scholarships & entrance exams</h2>
+  <div class="grid">
+   <div class="card"><span class="icon">🎯</span><h3>Entrance exams</h3><p class="muted">Examples: AP EAPCET, NEET-UG, CUET-UG, JEE Main, polytechnic and ITI admission processes. Check current official notifications.</p></div>
+   <div class="card"><span class="icon">🎓</span><h3>Scholarships</h3><p class="muted">Explore national, state, institution and category-eligible scholarship schemes. Verify eligibility, dates and application links on official portals.</p></div>
+   <div class="card"><span class="icon">📌</span><h3>Admission checklist</h3><p class="muted">Keep marks memos, transfer certificate, study certificates, identity documents, photographs and applicable certificates ready. Confirm the exact list with the institution.</p></div>
+  </div>
+  <p class="notice small">Important: This portal provides general educational information, not a guarantee of admission, employment or eligibility. Always confirm current rules, fees, dates and recognition with official authorities and institutions.</p>
+ </section>
+ <section class="section">
+  <h2 data-en="Useful official resources" data-te="ఉపయోగకరమైన అధికారిక వెబ్‌సైట్లు">Useful official resources</h2>
+  <div class="grid">
+   <div class="card"><h3>National Scholarship Portal</h3><p class="muted">Government scholarship information and applications.</p><a href="https://scholarships.gov.in/" target="_blank" rel="noopener">scholarships.gov.in ↗</a></div>
+   <div class="card"><h3>National Career Service</h3><p class="muted">Career information, jobs and career services.</p><a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">ncs.gov.in ↗</a></div>
+   <div class="card"><h3>UGC</h3><p class="muted">Higher education and university-related information.</p><a href="https://www.ugc.gov.in/" target="_blank" rel="noopener">ugc.gov.in ↗</a></div>
+   <div class="card"><h3>AICTE</h3><p class="muted">Technical education and approved institution information.</p><a href="https://www.aicte-india.org/" target="_blank" rel="noopener">aicte-india.org ↗</a></div>
+  </div>
+ </section>
+ <section class="section">
+  <h2 data-en="Ask for guidance" data-te="మార్గదర్శనం కోసం సంప్రదించండి">Ask for guidance</h2>
+  <p class="sub" data-en="This demo form works on this device only. Connect Firebase or a secure backend before collecting real student information." data-te="ఈ నమూనా ఫారం ఈ పరికరంలో మాత్రమే పనిచేస్తుంది. నిజమైన విద్యార్థుల వివరాలు సేకరించే ముందు Firebase లేదా సురక్షిత బ్యాకెండ్‌ను అనుసంధానించండి.">This demo form works on this device only. Connect Firebase or a secure backend before collecting real student information.</p>
+  <form class="card" id="guidanceForm">
+   <div class="controls"><input required name="studentName" placeholder="Student name / విద్యార్థి పేరు"><select name="classLevel" required><option value="">Current class / తరగతి</option><option>Class 1–5</option><option>Class 6–8</option><option>Class 9</option><option>Class 10</option><option>Intermediate</option><option>Degree</option></select></div>
+   <div class="controls"><input name="interest" placeholder="Interest / ఆసక్తి రంగం"><input name="question" placeholder="Your question / మీ సందేహం"></div>
+   <button class="primary" type="submit">Save on this device / భద్రపరచండి</button><span class="small muted" id="formMsg" aria-live="polite"></span>
+  </form>
+ </section>
+</main>
+<footer><div class="inner"><strong>Student Career Guidance Portal</strong><p class="small">Empowering learners from Class 1 to Degree. | 1వ తరగతి నుంచి డిగ్రీ వరకు విద్యార్థులకు మార్గదర్శనం.</p><p class="small">Educational guidance only. Verify all official admission and scholarship information before applying.</p></div></footer>
 <script>
-function showGuidance() {
-
-  const c = document.getElementById("studentClass").value;
-  const r = document.getElementById("result");
-
-  if (!c) {
-    r.innerHTML = "Please select your class. / మీ తరగతిని ఎంచుకోండి.";
-    return;
-  }
-
-  let message = "";
-
-  if (c.includes("Class 1") ||
-      c.includes("Class 2") ||
-      c.includes("Class 3") ||
-      c.includes("Class 4") ||
-      c.includes("Class 5")) {
-    message = "Focus on reading, writing, mathematics and basic knowledge. / చదవడం, రాయడం, గణితం నేర్చుకోండి.";
-  }
-  else if (c.includes("Class 6") ||
-           c.includes("Class 7") ||
-           c.includes("Class 8")) {
-    message = "Explore science, technology, languages and creative activities. / సైన్స్, టెక్నాలజీపై ఆసక్తి పెంచుకోండి.";
-  }
-  else if (c.includes("Class 9") ||
-           c.includes("Class 10")) {
-    message = "Focus on subject knowledge, study habits and career awareness. / సబ్జెక్టులపై పట్టు సాధించి భవిష్యత్తు లక్ష్యాలను నిర్ణయించుకోండి.";
-  }
-  else {
-    message = "Explore higher education, professional courses and career opportunities. / ఉన్నత విద్య మరియు వృత్తి కోర్సులను పరిశీలించండి.";
-  }
-
-  r.innerHTML =
-    "<h3>Your Selected Class: " + c + "</h3>" +
-    "<p>" + message + "</p>";
-}
+const levels=[
+ {icon:"🧩",en:"Classes 1–5",te:"1–5 తరగతులు",desc:"Build reading, numeracy, curiosity, creativity and healthy learning habits.",td:"చదవడం, లెక్కలు, ఆసక్తి, సృజనాత్మకత మరియు మంచి అభ్యాస అలవాట్లను పెంపొందించుకోండి."},
+ {icon:"🔬",en:"Classes 6–8",te:"6–8 తరగతులు",desc:"Explore science, mathematics, languages, arts, sports and digital skills.",td:"సైన్స్, గణితం, భాషలు, కళలు, క్రీడలు మరియు డిజిటల్ నైపుణ్యాలను అన్వేషించండి."},
+ {icon:"🧭",en:"Classes 9–10",te:"9–10 తరగతులు",desc:"Understand subject choices and compare Intermediate, Polytechnic, ITI and vocational routes.",td:"సబ్జెక్టులు, ఇంటర్మీడియట్, పాలిటెక్నిక్, ఐటీఐ మరియు వృత్తి విద్య మార్గాలను తెలుసుకోండి."},
+ {icon:"📚",en:"Intermediate",te:"ఇంటర్మీడియట్",desc:"Explore MPC, BiPC, MEC, CEC, Humanities and vocational options.",td:"MPC, BiPC, MEC, CEC, హ్యూమానిటీస్ మరియు వృత్తి విద్య అవకాశాలను తెలుసుకోండి."},
+ {icon:"🎓",en:"Degree",te:"డిగ్రీ",desc:"Compare BA, BSc, BCom, BCA, BBA, professional and postgraduate pathways.",td:"BA, BSc, BCom, BCA, BBA, ప్రొఫెషనల్ మరియు పీజీ చదువు మార్గాలను పోల్చండి."}
+];
+const courses=[
+ ["Intermediate – MPC","After Class 10","Mathematics, Physics and Chemistry. Can lead to engineering, physical sciences and other quantitative fields, subject to eligibility.","ఇంజినీరింగ్, భౌతిక శాస్త్రాలు మరియు గణిత ఆధారిత రంగాలకు మార్గం."],
+ ["Intermediate – BiPC","After Class 10","Biology, Physics and Chemistry. Explore life sciences, agriculture and health-related study routes; medicine requires entrance and eligibility rules.","లైఫ్ సైన్సెస్, వ్యవసాయం, ఆరోగ్య రంగాల చదువులు."],
+ ["Intermediate – MEC / CEC","After Class 10","Explore commerce, economics, accounting, business, management and related degrees.","కామర్స్, ఎకనామిక్స్, అకౌంటింగ్, బిజినెస్ రంగాలు."],
+ ["Polytechnic Diploma","After Class 10","Technical diploma pathways in engineering disciplines. Entry rules and duration depend on the state and course.","ఇంజినీరింగ్ విభాగాల్లో సాంకేతిక డిప్లొమా కోర్సులు."],
+ ["ITI / Vocational","After Class 8 or 10","Skill-based trades and practical training. Trade-wise eligibility and duration differ.","ట్రేడ్ ఆధారిత నైపుణ్య శిక్షణ, ప్రాక్టికల్ విద్య."],
+ ["BSc","After Intermediate","Science degree options such as mathematics, physics, chemistry, biology and computer science.","గణితం, ఫిజిక్స్, కెమిస్ట్రీ, బయాలజీ, కంప్యూటర్ సైన్స్."],
+ ["BCom","After Intermediate","Commerce, accounting, finance, taxation and business-related study.","కామర్స్, అకౌంటింగ్, ఫైనాన్స్, టాక్సేషన్."],
+ ["BA","After Intermediate","Humanities and social science subjects, languages and public-service preparation pathways.","హ్యూమానిటీస్, సామాజిక శాస్త్రాలు, భాషలు."],
+ ["BCA / BSc Computer Science","After Intermediate","Computing, programming, software, data and IT foundations. Mathematics requirements vary by institution.","కంప్యూటింగ్, ప్రోగ్రామింగ్, సాఫ్ట్‌వేర్, డేటా మరియు ఐటీ."],
+ ["BBA","After Intermediate","Business administration, management, marketing and entrepreneurship foundations.","బిజినెస్ అడ్మినిస్ట్రేషన్, మేనేజ్‌మెంట్, మార్కెటింగ్."],
+ ["Engineering","After Intermediate","BTech/BE pathways such as CSE, ECE, EEE, Mechanical and Civil; entrance and eligibility rules apply.","CSE, ECE, EEE, మెకానికల్, సివిల్ వంటి ఇంజినీరింగ్ విభాగాలు."],
+ ["Medicine & Allied Health","After Intermediate","MBBS, BDS, nursing, pharmacy and allied health routes have distinct eligibility and admission requirements.","MBBS, BDS, నర్సింగ్, ఫార్మసీ మరియు అనుబంధ ఆరోగ్య కోర్సులు."],
+ ["Postgraduate study","After Degree","MA, MSc, MCom, MBA, MCA and other postgraduate or professional options.","MA, MSc, MCom, MBA, MCA మరియు ఇతర పీజీ కోర్సులు."]
+];
+let telugu=false;
+function renderLevels(){document.getElementById('levelCards').innerHTML=levels.map(x=>`<article class="card"><div class="icon">${x.icon}</div><h3>${telugu?x.te:x.en}</h3><p class="muted">${telugu?x.td:x.desc}</p></article>`).join('')}
+function renderCourses(){let q=document.getElementById('search').value.toLowerCase(),f=document.getElementById('levelFilter').value;let rows=courses.filter(c=>(!f||c[1]===f)&&c.join(' ').toLowerCase().includes(q));document.getElementById('courseCards').innerHTML=rows.map(c=>`<article class="card"><span class="tag">${c[1]}</span><h3>${c[0]}</h3><p class="muted">${telugu?c[3]:c[2]}</p></article>`).join('')||'<p>No matching courses found.</p>'}
+const questions=[
+ {en:"Which activity do you enjoy most?",te:"మీకు ఏ పని ఎక్కువగా ఇష్టం?",opts:[["Building or fixing things","వస్తువులు తయారు చేయడం / బాగుచేయడం","technical"],["Helping people","ఇతరులకు సహాయం చేయడం","people"],["Solving puzzles and numbers","పజిల్స్, లెక్కలు చేయడం","analytical"],["Drawing, writing or performing","డ్రాయింగ్, రాయడం, ప్రదర్శన","creative"],["Organising a team or event","బృందం లేదా కార్యక్రమాన్ని నిర్వహించడం","leadership"]]},
+ {en:"Which school activity interests you?",te:"పాఠశాలలో ఏ కార్యక్రమం ఆసక్తికరం?",opts:[["Science or computer projects","సైన్స్ లేదా కంప్యూటర్ ప్రాజెక్టులు","technical"],["Health and community awareness","ఆరోగ్యం, సమాజ అవగాహన","people"],["Maths quiz or research","గణిత క్విజ్ లేదా పరిశోధన","analytical"],["Art, music or language club","కళలు, సంగీతం లేదా భాషా క్లబ్","creative"],["Student council or event planning","విద్యార్థి సంఘం లేదా ఈవెంట్ ప్లానింగ్","leadership"]]},
+ {en:"What would you like to improve?",te:"మీరు ఏ నైపుణ్యాన్ని పెంచుకోవాలనుకుంటున్నారు?",opts:[["Digital and practical skills","డిజిటల్, ప్రాక్టికల్ నైపుణ్యాలు","technical"],["Communication and care","సంభాషణ, సేవా నైపుణ్యాలు","people"],["Analysis and problem solving","విశ్లేషణ, సమస్య పరిష్కారం","analytical"],["Imagination and expression","ఊహాశక్తి, భావ వ్యక్తీకరణ","creative"],["Planning and decision making","ప్రణాళిక, నిర్ణయాలు","leadership"]]}
+];
+const labels={technical:["Technology & Engineering","టెక్నాలజీ & ఇంజినీరింగ్"],people:["Healthcare, Education & Social Services","ఆరోగ్యం, విద్య & సామాజిక సేవలు"],analytical:["Science, Maths & Research","సైన్స్, గణితం & పరిశోధన"],creative:["Arts, Design & Media","కళలు, డిజైన్ & మీడియా"],leadership:["Business, Management & Public Service","బిజినెస్, మేనేజ్‌మెంట్ & ప్రజాసేవ"]};
+function renderQuiz(){document.getElementById('quiz').innerHTML=questions.map((q,i)=>`<div class="quizq"><p>${i+1}. ${telugu?q.te:q.en}</p>${q.opts.map(o=>`<label><input type="radio" name="q${i}" value="${o[2]}"> ${telugu?o[1]:o[0]}</label>`).join('')}</div>`).join('')}
+document.getElementById('showResult').onclick=()=>{let scores={technical:0,people:0,analytical:0,creative:0,leadership:0},answered=0;questions.forEach((q,i)=>{let v=document.querySelector(`input[name=q${i}]:checked`);if(v){scores[v.value]++;answered++}});let box=document.getElementById('quizResult');if(answered<questions.length){box.innerHTML='<p class="notice">Please answer all three questions. / దయచేసి మూడు ప్రశ్నలకు సమాధానం ఇవ్వండి.</p>';return}let top=Object.keys(scores).sort((a,b)=>scores[b]-scores[a])[0];box.innerHTML=`<div class="result"><strong>${telugu?'మీ ఆసక్తి రంగం':'Your interest area'}: ${labels[top][telugu?1:0]}</strong><p>${telugu?'ఈ ఫలితం మీ సమాధానాల ఆధారంగా వచ్చిన సాధారణ సూచన మాత్రమే. ఉపాధ్యాయులు, తల్లిదండ్రులు మరియు కెరీర్ కౌన్సిలర్‌తో చర్చించి నిర్ణయం తీసుకోండి.':'This is a general reflection based on your answers, not a formal aptitude assessment. Discuss options with teachers, family and a qualified career counsellor.'}</p></div>`};
+document.getElementById('search').addEventListener('input',renderCourses);document.getElementById('levelFilter').addEventListener('change',renderCourses);
+document.getElementById('langBtn').onclick=()=>{telugu=!telugu;document.documentElement.lang=telugu?'te':'en';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=telugu?el.dataset.te:el.dataset.en);document.getElementById('langBtn').textContent=telugu?'English':'తెలుగు';renderLevels();renderCourses();renderQuiz()};
+document.getElementById('guidanceForm').addEventListener('submit',e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target).entries());let all=JSON.parse(localStorage.getItem('careerGuidanceDemo')||'[]');all.push({...data,createdAt:new Date().toISOString()});localStorage.setItem('careerGuidanceDemo',JSON.stringify(all));document.getElementById('formMsg').textContent='Saved on this device. / ఈ పరికరంలో భద్రపరచబడింది.';e.target.reset()});
+renderLevels();renderCourses();renderQuiz();
 </script>
-
-</body>
-</html>
-
-HTML
+</body></html>
